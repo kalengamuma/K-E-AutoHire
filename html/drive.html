@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K@E Autohire - Driver Application</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a3a5f, #2c5282);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            color: #ffcc00;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #1a3a5f;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2c5282;
+            color: white;
+            padding: 16px 36px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background: #1a3a5f;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .form-container {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin: 30px 0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h2 {
+            color: #1a3a5f;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+
+        .form-col {
+            flex: 1;
+            padding: 0 10px;
+            min-width: 250px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .required::after {
+            content: " *";
+            color: #e53e3e;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #2c5282;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.2);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .btn-secondary {
+            background: #718096;
+        }
+
+        .btn-secondary:hover {
+            background: #4a5568;
+        }
+
+        .error {
+            color: #e53e3e;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            display: none;
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 25px;
+            border-radius: 5px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .success-message i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #38a169;
+        }
+
+        .instructions {
+            background: #e6f3ff;
+            border-left: 4px solid #2c5282;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #ddd;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .form-col {
+                margin-bottom: 15px;
+            }
+            
+            .form-footer {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                K@E AUTOHIRE
+                <i class="fas fa-car"></i>
+            </div>
+            <div class="tagline">Your Trusted Car Rental Partner in Zambia</div>
+        </header>
+
+        <section class="hero">
+            <h2>Drive With K@E Autohire</h2>
+            <p>Join our team of professional drivers and enjoy flexible hours, competitive pay, and a supportive work environment. We're looking for responsible and experienced drivers to join our growing team.</p>
+            <button id="becomeDriverBtn" class="btn">
+                <i class="fas fa-id-card"></i> Become a Driver
+            </button>
+        </section>
+
+        <div id="successMessage" class="success-message">
+            <i class="fas fa-check-circle"></i>
+            <h3>Application Ready to Send!</h3>
+            <p>Your application has been prepared. Please check your email client to send it to us.</p>
+            <p class="instructions">If your email client didn't open automatically, please send the prepared email manually.</p>
+        </div>
+
+        <div id="driverForm" class="form-container">
+            <div class="form-header">
+                <h2>Driver Application Form</h2>
+                <p>Please fill out all required fields accurately. All information will be kept confidential.</p>
+            </div>
+
+            <form id="applicationForm">
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="firstName" class="required">First Name</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                            <div class="error" id="firstNameError">Please enter your first name</div>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="lastName" class="required">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                            <div class="error" id="lastNameError">Please enter your last name</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="email" class="required">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                            <div class="error" id="emailError">Please enter a valid email address</div>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="phone" class="required">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
+                            <div class="error" id="phoneError">Please enter a valid phone number</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="nrc" class="required">National Registration Card (NRC) Number</label>
+                            <input type="text" id="nrc" name="nrc" placeholder="e.g. 123456/78/9" required>
+                            <div class="error" id="nrcError">Please enter a valid NRC number (format: 123456/78/9)</div>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="dob" class="required">Date of Birth</label>
+                            <input type="date" id="dob" name="dob" required>
+                            <div class="error" id="dobError">Please enter your date of birth</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="address" class="required">Residential Address</label>
+                            <input type="text" id="address" name="address" required>
+                            <div class="error" id="addressError">Please enter your residential address</div>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="city" class="required">City</label>
+                            <input type="text" id="city" name="city" required>
+                            <div class="error" id="cityError">Please enter your city</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="licenseNumber" class="required">Driver's License Number</label>
+                            <input type="text" id="licenseNumber" name="licenseNumber" required>
+                            <div class="error" id="licenseNumberError">Please enter your driver's license number</div>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="licenseClass" class="required">License Class</label>
+                            <select id="licenseClass" name="licenseClass" required>
+                                <option value="">Select License Class</option>
+                                <option value="A">Class A - Motorcycles</option>
+                                <option value="B">Class B - Light motor vehicles</option>
+                                <option value="C">Class C - Heavy motor vehicles</option>
+                                <option value="D">Class D - Construction equipment</option>
+                                <option value="E">Class E - Tractors</option>
+                            </select>
+                            <div class="error" id="licenseClassError">Please select your license class</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="licenseExpiry" class="required">License Expiry Date</label>
+                            <input type="date" id="licenseExpiry" name="licenseExpiry" required>
+                            <div class="error" id="licenseExpiryError">Please enter your license expiry date</div>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="experience" class="required">Years of Driving Experience</label>
+                            <select id="experience" name="experience" required>
+                                <option value="">Select Experience</option>
+                                <option value="0-1">0-1 years</option>
+                                <option value="1-3">1-3 years</option>
+                                <option value="3-5">3-5 years</option>
+                                <option value="5+">5+ years</option>
+                            </select>
+                            <div class="error" id="experienceError">Please select your driving experience</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicleTypes">What types of vehicles can you drive? (Select all that apply)</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="sedan" name="vehicleTypes" value="Sedan">
+                        <label for="sedan">Sedan</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="suv" name="vehicleTypes" value="SUV">
+                        <label for="suv">SUV</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="minivan" name="vehicleTypes" value="Minivan">
+                        <label for="minivan">Minivan</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="truck" name="vehicleTypes" value="Truck">
+                        <label for="truck">Truck</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="bus" name="vehicleTypes" value="Bus">
+                        <label for="bus">Bus</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="availability">When are you available to start?</label>
+                    <select id="availability" name="availability">
+                        <option value="">Select Availability</option>
+                        <option value="immediately">Immediately</option>
+                        <option value="1week">Within 1 week</option>
+                        <option value="2weeks">Within 2 weeks</option>
+                        <option value="1month">Within 1 month</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="additionalInfo">Additional Information</label>
+                    <textarea id="additionalInfo" name="additionalInfo" rows="4" placeholder="Any additional information you'd like to share..."></textarea>
+                </div>
+
+                <div class="form-footer">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn">
+                        <i class="fas fa-paper-plane"></i> Submit Application
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <footer>
+            <p>&copy; 2023 K@E Autohire Car Rental. All rights reserved.</p>
+            <p>Contact: elijahmwange55@gmail.com | Lusaka, Zambia</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const becomeDriverBtn = document.getElementById('becomeDriverBtn');
+            const driverForm = document.getElementById('driverForm');
+            const cancelBtn = document.getElementById('cancelBtn');
+            const applicationForm = document.getElementById('applicationForm');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Show form when "Become a Driver" button is clicked
+            becomeDriverBtn.addEventListener('click', function() {
+                driverForm.style.display = 'block';
+                becomeDriverBtn.style.display = 'none';
+                window.scrollTo({
+                    top: driverForm.offsetTop - 20,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Hide form when cancel button is clicked
+            cancelBtn.addEventListener('click', function() {
+                driverForm.style.display = 'none';
+                becomeDriverBtn.style.display = 'inline-block';
+                applicationForm.reset();
+                hideAllErrors();
+            });
+            
+            // Form validation and submission
+            applicationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (validateForm()) {
+                    // Collect form data
+                    const formData = new FormData(applicationForm);
+                    const data = {
+                        firstName: formData.get('firstName'),
+                        lastName: formData.get('lastName'),
+                        email: formData.get('email'),
+                        phone: formData.get('phone'),
+                        nrc: formData.get('nrc'),
+                        dob: formData.get('dob'),
+                        address: formData.get('address'),
+                        city: formData.get('city'),
+                        licenseNumber: formData.get('licenseNumber'),
+                        licenseClass: formData.get('licenseClass'),
+                        licenseExpiry: formData.get('licenseExpiry'),
+                        experience: formData.get('experience'),
+                        vehicleTypes: getSelectedVehicleTypes(),
+                        availability: formData.get('availability'),
+                        additionalInfo: formData.get('additionalInfo')
+                    };
+                    
+                    // Create email content
+                    const subject = `Driver Application - ${data.firstName} ${data.lastName}`;
+                    const body = createEmailBody(data);
+                    
+                    // Send email using mailto
+                    sendEmail(subject, body);
+                    
+                    // Show success message
+                    successMessage.style.display = 'block';
+                    driverForm.style.display = 'none';
+                    applicationForm.reset();
+                    
+                    // Scroll to success message
+                    window.scrollTo({
+                        top: successMessage.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                    
+                    // After 8 seconds, show the "Become a Driver" button again
+                    setTimeout(function() {
+                        successMessage.style.display = 'none';
+                        becomeDriverBtn.style.display = 'inline-block';
+                    }, 8000);
+                }
+            });
+            
+            // Get selected vehicle types
+            function getSelectedVehicleTypes() {
+                const checkboxes = document.querySelectorAll('input[name="vehicleTypes"]:checked');
+                const selected = [];
+                checkboxes.forEach(checkbox => {
+                    selected.push(checkbox.value);
+                });
+                return selected.join(', ');
+            }
+            
+            // Create email body content
+            function createEmailBody(data) {
+                return `
+New Driver Application Received:
+
+PERSONAL INFORMATION:
+- Full Name: ${data.firstName} ${data.lastName}
+- Email: ${data.email}
+- Phone: ${data.phone}
+- NRC Number: ${data.nrc}
+- Date of Birth: ${data.dob}
+- Address: ${data.address}, ${data.city}
+
+DRIVER INFORMATION:
+- Driver's License Number: ${data.licenseNumber}
+- License Class: ${data.licenseClass}
+- License Expiry Date: ${data.licenseExpiry}
+- Years of Driving Experience: ${data.experience}
+- Vehicle Types: ${data.vehicleTypes}
+- Availability: ${data.availability}
+
+ADDITIONAL INFORMATION:
+${data.additionalInfo || 'None provided'}
+
+---
+This application was submitted via the K@E Autohire Driver Application Form.
+                `;
+            }
+            
+            // Send email using mailto
+            function sendEmail(subject, body) {
+                const email = 'elijahmwange55@gmail.com';
+                const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                
+                // Open the user's default email client
+                window.location.href = mailtoLink;
+            }
+            
+            // Form validation function
+            function validateForm() {
+                let isValid = true;
+                hideAllErrors();
+                
+                // Validate first name
+                const firstName = document.getElementById('firstName').value.trim();
+                if (firstName === '') {
+                    showError('firstNameError');
+                    isValid = false;
+                }
+                
+                // Validate last name
+                const lastName = document.getElementById('lastName').value.trim();
+                if (lastName === '') {
+                    showError('lastNameError');
+                    isValid = false;
+                }
+                
+                // Validate email
+                const email = document.getElementById('email').value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showError('emailError');
+                    isValid = false;
+                }
+                
+                // Validate phone
+                const phone = document.getElementById('phone').value.trim();
+                const phoneRegex = /^\+?[\d\s-()]{10,}$/;
+                if (!phoneRegex.test(phone)) {
+                    showError('phoneError');
+                    isValid = false;
+                }
+                
+                // Validate NRC
+                const nrc = document.getElementById('nrc').value.trim();
+                const nrcRegex = /^\d{6}\/\d{2}\/\d{1}$/;
+                if (!nrcRegex.test(nrc)) {
+                    showError('nrcError');
+                    isValid = false;
+                }
+                
+                // Validate date of birth
+                const dob = document.getElementById('dob').value;
+                if (dob === '') {
+                    showError('dobError');
+                    isValid = false;
+                }
+                
+                // Validate address
+                const address = document.getElementById('address').value.trim();
+                if (address === '') {
+                    showError('addressError');
+                    isValid = false;
+                }
+                
+                // Validate city
+                const city = document.getElementById('city').value.trim();
+                if (city === '') {
+                    showError('cityError');
+                    isValid = false;
+                }
+                
+                // Validate license number
+                const licenseNumber = document.getElementById('licenseNumber').value.trim();
+                if (licenseNumber === '') {
+                    showError('licenseNumberError');
+                    isValid = false;
+                }
+                
+                // Validate license class
+                const licenseClass = document.getElementById('licenseClass').value;
+                if (licenseClass === '') {
+                    showError('licenseClassError');
+                    isValid = false;
+                }
+                
+                // Validate license expiry
+                const licenseExpiry = document.getElementById('licenseExpiry').value;
+                if (licenseExpiry === '') {
+                    showError('licenseExpiryError');
+                    isValid = false;
+                }
+                
+                // Validate experience
+                const experience = document.getElementById('experience').value;
+                if (experience === '') {
+                    showError('experienceError');
+                    isValid = false;
+                }
+                
+                return isValid;
+            }
+            
+            function showError(errorId) {
+                document.getElementById(errorId).style.display = 'block';
+            }
+            
+            function hideAllErrors() {
+                const errors = document.querySelectorAll('.error');
+                errors.forEach(error => {
+                    error.style.display = 'none';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

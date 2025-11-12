@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K&E AutoHire-Contact Us</title>
+     <!-- google font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Story+Script" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald" rel="stylesheet">
+    <!-- css links -->
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../CSS/contact us.css">
+    <!-- font icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+        <div class="header">
+        <header>
+            <h1><span>K&E</span> AutoHire</h1>
+            <nav>
+                <ul class="sidebar">
+                    <li onclick=hideSidebar() ><img src="../assets/delete.png" alt=""></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="About us.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="cars.html">Cars</a></li>
+                    <li><a href="Term&Condition.html">Terms & Conditions</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact us.html">Contact</a></li>
+                    <li class="sign"><a href="../backend/login.php">LogIn</a></li>
+                </ul>
+                <ul>
+                    <li class="hideOnMobile" ><a href="index.html">Home</a></li>
+                    <li class="hideOnMobile" ><a href="About us.html">About</a></li>
+                    <li class="hideOnMobile" ><a href="services.html">Services</a></li>
+                    <li class="hideOnMobile" ><a href="cars.html">Cars</a></li>
+                    <li class="hideOnMobile" ><a href="Term&Condition.html">Terms & Conditions</a></li>
+                    <li class="hideOnMobile" ><a href="blog.html">Blog</a></li>
+                    <li class="hideOnMobile" ><a href="contact us.html">Contact</a></li>
+                    <li class="hideOnMobile sign" ><a href="../backend/login.php">LogIn</a></li>
+                    <li class="menu-button" onclick=showSidebar()><img src="..//assets/list.png" alt=""></li>
+                </ul>
+            </nav> 
+
+        </header>
+        <div class="main-header">
+            <h2><span>Contact</span> Us</h2>
+            <p>Get in touch with us and Experience better Life ever with our best Cars</p>
+        </div>
+    </div>
+    <div class="contact-container">
+        <form id="contact-form" action="https://formspree.io/f/YOUR_FORMSPREE_ENDPOINT_URL" method="POST">
+            <div class="form-row">
+                <input type="text" name="first_name" placeholder="First name" required>
+                <input type="text" name="last_name" placeholder="Last name" required>
+            </div>
+            <input type="email" name="email" placeholder="Email address" required>
+            <input type="text" name="subject" placeholder="Subject" required>
+            <textarea name="message" placeholder="Write your message." required></textarea>
+            <button type="submit" class="send-button">Send Message</button>
+        </form>
+        <div class="contact-info-card">
+            <h2>Contact Info</h2>
+            <div class="info-group">
+                <h3>Address:</h3>
+                <p>Garden Chilulu Off Garden Corner Filling Station</p>
+            </div>
+            <div class="info-group">
+                <h3>Phone:</h3>
+                <p>+260 977 104 196</p>
+                <p>+260 772 903 446</p>
+            </div>
+            <div class="info-group">
+                <h3>Email:</h3>
+                <p>elijahmwange55@gmail.com</p>
+            </div>
+        </div>
+    </div>
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?..." frameborder="0" style="border:0" allowfullscreen></iframe>
+        </div>
+
+         <!------------------- code for footer ------------------------->
+    <div class="footer1">
+        <div class="footer">
+            <div class="logo">
+                <h3>K&E CarHire</h3> <br>
+                <p>Far far away, behind the word <br> mountains, far from the <br> countries Vokalia and <br>Consonantia, there live <br> the blind texts.</p> <br>
+                <div class="social">
+                    <a href="#" class="fa fa-facebook"></a>
+                    <a href="#" class="fa fa-twitter"></a>
+                    <a href="#" class="fa fa-instagram"></a>
+                </div>
+            </div>
+            <div class="info">
+                <h3>Informations</h3> <br>
+                <ul>
+                    <li><a href="About us.html">About</a></li> <br>
+                    <li><a href="services.html">Services</a></li> <br>
+                    <li><a href="Term&Condition.html">Term & Condition</a></li>
+                </ul>
+            </div>
+            <div class="support">
+                <h3>Customer Support</h3> <br>
+                <ul>
+                    <li><a href="faq.htm">FAQ</a></li>
+                    <li><a href="cars.html">Payment</a></li>
+                    <li><a href="contact us.html">Contact</a></li>
+                    <li><a href="cars.html">Cars</a></li>
+                </ul>
+            </div>
+            <div class="Questions">
+                <h3>Have a Questions</h3> <br>
+                <ul>
+                    <i class="fa fa-map-marker" style="font-size:30px"> <p>Lusaka Garden Chilulu <br> Off Garden Corner Filling Station</p></i> <br> <br>
+                    <i class="fa fa-phone" style="font-size:30px">
+                        <p>+260772903446</p> 
+                        <p>+260977104196</p>
+                    </i> <br> <br>
+                    <i class="fa fa-envelope" style="font-size:30px"><a href="mailto:k&ecustomer@gmail.com?subject=Hello&body=I’d like to connect with you">k&ecustomer@gmail.com</a></i>
+                </ul>
+            </div>
+        </div>
+        <p class="copy">Copyright&copy;2025 All right reserved. <span>K&E</span> AutoHire <i class="fa fa-automobile" style="font-size:24px;color:red"></i> </p>
+    </div>
+    
+
+    <script src="../JavaScript/script.js"></script>
+</body>
+</html>

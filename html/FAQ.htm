@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Rental Pricing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #34495e;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        th:first-child {
+            text-align: left;
+            padding-left: 30px;
+            background: #2c3e50;
+        }
+        
+        td {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        td:first-child {
+            text-align: left;
+            padding-left: 30px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        tr:hover {
+            background: #f1f5f9;
+        }
+        
+        .car-name {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .rating {
+            color: #f39c12;
+            font-size: 14px;
+        }
+        
+        .price {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .price-desc {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .fuel-surcharge {
+            font-size: 14px;
+            color: #e74c3c;
+        }
+        
+        .action-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .action-btn:hover {
+            background: #2980b9;
+        }
+        
+        @media (max-width: 768px) {
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            th, td {
+                padding: 15px 10px;
+            }
+            
+            td:first-child, th:first-child {
+                padding-left: 15px;
+            }
+            
+            .price {
+                font-size: 16px;
+            }
+        }
+        
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Car Rental Pricing</h1>
+            <p class="subtitle">Flexible options for your transportation needs</p>
+        </header>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Vehicle</th>
+                    <th>Per Hour Rate</th>
+                    <th>Per Day Rate</th>
+                    <th>Leasing</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="car-name">
+                            <img width="100px" src="../assets/car-1.jpg" alt="">
+                            </div>
+                        <div class="rating">
+                            Chevrolet SUV Car <br>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <!-- rated: ★★★★☆ -->
+                        </div>
+                    </td>
+                    <td>
+                        <div class="price">$10.99 / per hour</div>
+                        <div class="fuel-surcharge">$3/hour fuel surcharges</div>
+                        <button class="action-btn">Select</button>
+                    </td>
+                    <td>
+                        <div class="price">$60.99 / per day</div>
+                        <div class="fuel-surcharge">$3/hour fuel surcharges</div>
+                        <button class="action-btn">Select</button>
+                    </td>
+                    <td>
+                        <div class="price">$995.99 / per month</div>
+                        <div class="fuel-surcharge">$3/hour fuel surcharges</div>
+                        <button class="action-btn">Select</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="car-name">Chevrolet SUV Car</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            rated: ★★★★☆
+                        </div>
+                    </td>
+                    <td>
+                        <div class="price">$10.99 / per hour</div>
+                        <div class="fuel-surcharge">$3/hour fuel surcharges</div>
+                        <button class="action-btn">Select</button>
+                    </td>
+                    <td>
+                        <div class="price">$60.99 / per day</div>
+                        <div class="fuel-surcharge">$3/hour fuel surcharges</div>
+                        <button class="action-btn">Select</button>
+                    </td>
+                    <td>
+                        <div class="price">$995.99 / per month</div>
+                        <div class="fuel-surcharge">$3/hour fuel surcharges</div>
+                        <button class="action-btn">Select</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="car-name">Chevrolet SUV Car</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            rated: ★★★★☆
+                        </div>
+                    </td>
+                    <td>
+                        <div class="price">$10.99 / per hour</div>
+                        <div class="fuel-surcharge">$3/hour fuel surcharges</div>
+                        <button class="action-btn">Select</button>
+                    </td>
+                    <td>
+                        <div class="price">$60.99 / per day</div>
+                        <div class="fuel-surcharge">$3/hour fuel surcharges</div>
+                        <button class="action-btn">Select</button>
+                    </td>
+                    <td>
+                        <div class="price">$995.99 / per month</div>
+                        <div class="fuel-surcharge">$3/hour fuel surcharges</div>
+                        <button class="action-btn">Select</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <footer>
+        <p>Note: All prices are subject to change. Additional fees and taxes may apply.</p>
+    </footer>
+</body>
+</html>

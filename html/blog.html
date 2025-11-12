@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - K&E Fleet System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Story+Script" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- main link -->
+     <link rel="stylesheet" href="../CSS/footer.css">
+     <link rel="stylesheet" href="../CSS/index.css">
+     <link rel="stylesheet" href="../CSS/blog.css">
+    
+</head>
+<body>
+    <div class="header">
+        <header>
+            <h1><span>K&E</span> AutoHire</h1>
+            <nav>
+                <ul class="sidebar">
+                    <li onclick=hideSidebar() ><img src="../assets/delete.png" alt=""></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="About us.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="cars.html">Cars</a></li>
+                    <li><a href="Term&Condition.html">Term & Condition</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact us.html">Contact</a></li>
+                    <li class="sign"><a href="../backend/login.php">LogIn</a></li>
+                </ul>
+                <ul>
+                    <li class="hideOnMobile" ><a href="index.html">Home</a></li>
+                    <li class="hideOnMobile" ><a href="About us.html">About</a></li>
+                    <li class="hideOnMobile" ><a href="services.html">Services</a></li>
+                    <li class="hideOnMobile" ><a href="cars.html">Cars</a></li>
+                    <li class="hideOnMobile" ><a href="Term&Condition.html">Term & Condition</a></li>
+                    <li class="hideOnMobile" ><a href="blog.html">Blog</a></li>
+                    <li class="hideOnMobile" ><a href="contact us.html">Contact</a></li>
+                    <li class="hideOnMobile sign" ><a href="../backend/login.php">LogIn</a></li>
+                    <li class="menu-button" onclick=showSidebar()><img src="../assets/list.png" alt=""></li>
+                </ul>
+            </nav> 
+
+        </header>
+            <div class="hero-content">
+            <h1>K&E AutoHire <span style="color: chartreuse;">Blog</span></h1>
+            <p>Stay updated with the latest news, tips, and insights from the car rental industry</p>
+        </div>
+        
+    </div>
+    
+        
+    </header>
+
+    <!-- Blog Section -->
+    <section class="blog-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Latest Articles</h2>
+                <p>Discover valuable insights, tips, and news from K&E AutoHire</p>
+            </div>
+            
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="../assets/image_5.jpg" alt="">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fa fa-calendar"></i> January 15, 2025</span>
+                            <span><i class="fa fa-user"></i> Kevin Mwanza</span>
+                            <span><i class="fa fa-tag"></i> Car Rental Tips</span>
+                        </div>
+                        <h3 class="blog-title">Top 10 Car Rental Tips for First-Time Users in Lusaka</h3>
+                        <p class="blog-excerpt">Renting a car for the first time can be overwhelming. Our comprehensive guide covers everything you need to know about car rentals in Lusaka, from documentation requirements to choosing the right vehicle for your needs.</p>
+                        <a href="#" class="read-more">Read More <i class="fa fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="../assets/image_6.jpg" alt="">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fa fa-calendar"></i> January 12, 2025</span>
+                            <span><i class="fa fa-user"></i> Elizabeth Banda</span>
+                            <span><i class="fa fa-tag"></i> Safety</span>
+                        </div>
+                        <h3 class="blog-title">Understanding Car Rental Insurance: What You Need to Know</h3>
+                        <p class="blog-excerpt">Car rental insurance can be confusing. We break down the different types of coverage available, what's included in our packages, and how to choose the right protection for your rental experience.</p>
+                        <a href="#" class="read-more">Read More <i class="fa fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="..//assets/image_1.jpg" alt="">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fa fa-calendar"></i> January 10, 2025</span>
+                            <span><i class="fa fa-user"></i> James Phiri</span>
+                            <span><i class="fa fa-tag"></i> Travel</span>
+                        </div>
+                        <h3 class="blog-title">Best Road Trip Destinations Around Lusaka</h3>
+                        <p class="blog-excerpt">Discover amazing destinations within driving distance of Lusaka. From scenic landscapes to cultural attractions, we've compiled the perfect road trip spots for your next adventure with a K&E rental car.</p>
+                        <a href="#" class="read-more">Read More <i class="fa fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="../assets/money.jpg" alt="">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fa fa-calendar"></i> January 8, 2025</span>
+                            <span><i class="fa fa-user"></i> K&E Team</span>
+                            <span><i class="fa fa-tag"></i> Budget Tips</span>
+                        </div>
+                        <h3 class="blog-title">How to Save Money on Car Rentals: Expert Tips</h3>
+                        <p class="blog-excerpt">Learn insider secrets to get the best deals on car rentals. From booking strategies to understanding pricing models, discover how to make the most of your rental budget without compromising on quality.</p>
+                        <a href="#" class="read-more">Read More <i class="fa fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="../assets/mechanic2.jpg" alt="">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fa fa-calendar"></i> January 5, 2025</span>
+                            <span><i class="fa fa-user"></i> James Phiri</span>
+                            <span><i class="fa fa-tag"></i> Maintenance</span>
+                        </div>
+                        <h3 class="blog-title">Behind the Scenes: How We Maintain Our Fleet</h3>
+                        <p class="blog-excerpt">Ever wondered how we keep our vehicles in perfect condition? Take a behind-the-scenes look at our maintenance processes, quality checks, and the dedicated team that ensures every car meets our high standards.</p>
+                        <a href="#" class="read-more">Read More <i class="fa fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="../assets/building.jpg" alt="">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fa fa-calendar"></i> January 3, 2025</span>
+                            <span><i class="fa fa-user"></i> Elizabeth Banda</span>
+                            <span><i class="fa fa-tag"></i> Business</span>
+                        </div>
+                        <h3 class="blog-title">Corporate Car Rental: Benefits for Your Business</h3>
+                        <p class="blog-excerpt">Discover how corporate car rental solutions can streamline your business operations. From cost savings to improved efficiency, learn why more Lusaka businesses are choosing K&E AutoHire for their transportation needs.</p>
+                        <a href="#" class="read-more">Read More <i class="fa fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Blog Categories</h2>
+                <p>Explore our content by categories to find exactly what you're looking for</p>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fa fa-lightbulb-o"></i>
+                    </div>
+                    <h4>Car Rental Tips</h4>
+                    <div class="category-count">12 Articles</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fa fa-shield"></i>
+                    </div>
+                    <h4>Safety & Insurance</h4>
+                    <div class="category-count">8 Articles</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fa fa-map-marker"></i>
+                    </div>
+                    <h4>Travel Destinations</h4>
+                    <div class="category-count">15 Articles</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fa fa-money"></i>
+                    </div>
+                    <h4>Budget & Savings</h4>
+                    <div class="category-count">10 Articles</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fa fa-cog"></i>
+                    </div>
+                    <h4>Maintenance</h4>
+                    <div class="category-count">6 Articles</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fa fa-building"></i>
+                    </div>
+                    <h4>Business Solutions</h4>
+                    <div class="category-count">9 Articles</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Updated</h2>
+                <p>Subscribe to our newsletter and never miss the latest car rental tips, travel guides, and exclusive offers from K&E AutoHire.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="newsletter-btn">Subscribe Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer1">
+        <div class="footer">
+            <div class="logo">
+                <h3>K&E CarHire</h3>
+                <p>Far far away, behind the word <br> mountains, far from the <br> countries Vokalia and <br>Consonantia, there live <br> the blind texts.</p>
+                <div class="social">
+                    <a href="#" class="fa fa-facebook"></a>
+                    <a href="#" class="fa fa-twitter"></a>
+                    <a href="#" class="fa fa-instagram"></a>
+                </div>
+            </div>
+            <div class="info">
+                <h3>Informations</h3>
+                <ul>
+                    <li><a href="About us.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="Term&Condition.html">Term & Condition</a></li>
+                </ul>
+            </div>
+            <div class="support">
+                <h3>Customer Support</h3>
+                <ul>
+                    <li><a href="faq.htm">FAQ</a></li>
+                    <li><a href="cars.html">Payment</a></li>
+                    <li><a href="contact us.html">Contact</a></li>
+                    <li><a href="cars.html">Cars</a></li>
+                </ul>
+            </div>
+            <div class="Questions">
+                <h3>Have a Questions</h3>
+                <ul>
+                    <i class="fa fa-map-marker" style="font-size:30px"><p>Lusaka Garden Chilulu <br> Off Garden Corner Filling Station</p></i> <br><br>
+                    <i class="fa fa-phone" style="font-size:30px">
+                        <p>+260772903446</p> 
+                        <p>+260977104196</p>
+                    </i> <br><br>
+                    <i class="fa fa-envelope" style="font-size:30px"><a href="mailto:k&ecustomer@gmail.com?subject=Hello&body=I'd like to connect with you">k&ecustomer@gmail.com</a></i>
+                </ul>
+            </div>
+        </div>
+        <p class="copy">Copyright&copy;2025 All right reserved. <span>K&E</span> AutoHire <i class="fa fa-automobile" style="font-size:24px;color:red"></i></p>
+    </div>
+    <script src="../JavaScript/script.js"></script>
+</body>
+</html>

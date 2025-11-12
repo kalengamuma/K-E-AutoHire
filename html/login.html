@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Rental System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #34495e;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--primary);
+            font-size: 28px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            color: var(--secondary);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            overflow: hidden;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: var(--dark);
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: flex;
+            margin-top: 20px;
+            gap: 20px;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            height: fit-content;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .sidebar-menu i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .stat-icon.blue {
+            background-color: rgba(52, 152, 219, 0.2);
+            color: var(--primary);
+        }
+
+        .stat-icon.green {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--success);
+        }
+
+        .stat-icon.orange {
+            background-color: rgba(243, 156, 18, 0.2);
+            color: var(--warning);
+        }
+
+        .stat-icon.red {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--danger);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .stat-title {
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        .content-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status.available {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--success);
+        }
+
+        .status.rented {
+            background-color: rgba(243, 156, 18, 0.2);
+            color: var(--warning);
+        }
+
+        .status.maintenance {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--danger);
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        /* Authentication Styles */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .auth-box {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            padding: 30px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-header h2 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .auth-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .profile-pic-upload {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .profile-pic-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .profile-pic-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .upload-btn {
+            padding: 8px 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .welcome-banner {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Authentication Section -->
+    <div id="authSection" class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <i class="fas fa-car fa-3x" style="color: var(--primary); margin-bottom: 15px;"></i>
+                <h2>Car Rental System</h2>
+                <p>Please login to access your dashboard</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="showAuthForm('login')">Login</div>
+                <div class="auth-tab" onclick="showAuthForm('signup')">Sign Up</div>
+            </div>
+            
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginRole">Login as</label>
+                    <select id="loginRole" class="form-control">
+                        <option value="user">User</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                
+                <button type="button" class="auth-btn" onclick="login()">Login</button>
+            </form>
+            
+            <form id="signupForm" class="auth-form">
+                <div class="profile-pic-upload">
+                    <div class="profile-pic-preview">
+                        <i class="fas fa-user fa-2x" style="color: #999;"></i>
+                    </div>
+                    <div>
+                        <input type="file" id="profilePic" accept="image/*" style="display: none;" onchange="previewProfilePic(this)">
+                        <button type="button" class="upload-btn" onclick="document.getElementById('profilePic').click()">Upload Photo</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" class="form-control" placeholder="Create a password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupRole">Register as</label>
+                    <select id="signupRole" class="form-control">
+                        <option value="user">User</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                
+                <button type="button" class="auth-btn" onclick="signup()">Create Account</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Dashboard Section -->
+    <div id="dashboardSection" style="display: none;">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-car"></i>
+                        <h1>Car<span>Rental</span></h1>
+                    </div>
+                    
+                    <div class="user-info">
+                        <div class="profile-pic">
+                            <img id="userProfilePic" src="" alt="Profile Picture">
+                        </div>
+                        <div class="user-details">
+                            <div class="user-name" id="userName">John Doe</div>
+                            <div class="user-role" id="userRole">User</div>
+                        </div>
+                        <button class="btn btn-primary" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="dashboard">
+                <div class="sidebar">
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li><a href="#"><i class="fas fa-car"></i> Available Cars</a></li>
+                        <li><a href="#"><i class="fas fa-history"></i> Rental History</a></li>
+                        <li><a href="#"><i class="fas fa-wallet"></i> Payments</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li id="adminMenu" style="display: none;"><a href="#"><i class="fas fa-users-cog"></i> Admin Panel</a></li>
+                    </ul>
+                </div>
+                
+                <div class="main-content">
+                    <div class="welcome-banner">
+                        <div class="welcome-text">
+                            <h2 id="welcomeMessage">Welcome back, John!</h2>
+                            <p>Manage your car rentals and explore our fleet</p>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary">Book a Car</button>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div>
+                                    <div class="stat-value" id="availableCars">12</div>
+                                    <div class="stat-title">Available Cars</div>
+                                </div>
+                                <div class="stat-icon blue">
+                                    <i class="fas fa-car"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div>
+                                    <div class="stat-value" id="activeRentals">3</div>
+                                    <div class="stat-title">Active Rentals</div>
+                                </div>
+                                <div class="stat-icon green">
+                                    <i class="fas fa-key"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div>
+                                    <div class="stat-value" id="pendingRequests">5</div>
+                                    <div class="stat-title">Pending Requests</div>
+                                </div>
+                                <div class="stat-icon orange">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div>
+                                    <div class="stat-value" id="totalRevenue">$2,540</div>
+                                    <div class="stat-title">Total Revenue</div>
+                                </div>
+                                <div class="stat-icon red">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <div class="section-header">
+                            <div class="section-title">Recent Rentals</div>
+                            <button class="btn btn-primary">View All</button>
+                        </div>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Car Model</th>
+                                    <th>Rental Date</th>
+                                    <th>Return Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rentalsTable">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="adminSection" class="content-section" style="display: none;">
+                        <div class="section-header">
+                            <div class="section-title">Admin Panel - Fleet Management</div>
+                            <button class="btn btn-success">Add New Car</button>
+                        </div>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Car ID</th>
+                                    <th>Model</th>
+                                    <th>Type</th>
+                                    <th>Daily Rate</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fleetTable">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for demonstration
+        const sampleUsers = [
+            { id: 1, name: "John Doe", email: "user@example.com", password: "password", role: "user", profilePic: "" },
+            { id: 2, name: "Admin User", email: "admin@example.com", password: "admin", role: "admin", profilePic: "" }
+        ];
+        
+        const sampleRentals = [
+            { id: 1, carModel: "Toyota Camry", rentalDate: "2023-06-15", returnDate: "2023-06-20", status: "Completed" },
+            { id: 2, carModel: "Honda Civic", rentalDate: "2023-07-10", returnDate: "2023-07-15", status: "Active" },
+            { id: 3, carModel: "Ford Mustang", rentalDate: "2023-08-05", returnDate: "2023-08-12", status: "Upcoming" }
+        ];
+        
+        const sampleFleet = [
+            { id: 1, model: "Toyota Camry", type: "Sedan", dailyRate: "$45", status: "Available" },
+            { id: 2, model: "Honda Civic", type: "Sedan", dailyRate: "$40", status: "Rented" },
+            { id: 3, model: "Ford Mustang", type: "Sports", dailyRate: "$75", status: "Available" },
+            { id: 4, model: "Chevrolet Tahoe", type: "SUV", dailyRate: "$65", status: "Maintenance" }
+        ];
+
+        // Authentication functions
+        function showAuthForm(formType) {
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.auth-form').forEach(form => {
+                form.classList.remove('active');
+            });
+            
+            if (formType === 'login') {
+                document.querySelector('.auth-tab:nth-child(1)').classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                document.querySelector('.auth-tab:nth-child(2)').classList.add('active');
+                document.getElementById('signupForm').classList.add('active');
+            }
+        }
+
+        function previewProfilePic(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const preview = document.querySelector('.profile-pic-preview');
+                    preview.innerHTML = `<img src="${e.target.result}" alt="Profile Preview">`;
+                }
+                
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const role = document.getElementById('loginRole').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Check if user exists (in a real app, this would be a server request)
+            const user = sampleUsers.find(u => u.email === email && u.password === password && u.role === role);
+            
+            if (user) {
+                // Store user data in localStorage (in a real app, use secure session management)
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                // Show dashboard
+                showDashboard(user);
+            } else {
+                alert('Invalid credentials. Please try again.');
+            }
+        }
+
+        function signup() {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const role = document.getElementById('signupRole').value;
+            const profilePic = document.getElementById('profilePic').files[0];
+            
+            // Simple validation
+            if (!name || !email || !password) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Check if email already exists (in a real app, this would be a server request)
+            const existingUser = sampleUsers.find(u => u.email === email);
+            
+            if (existingUser) {
+                alert('Email already registered. Please use a different email.');
+                return;
+            }
+            
+            // Create new user (in a real app, this would be saved to a database)
+            const newUser = {
+                id: sampleUsers.length + 1,
+                name: name,
+                email: email,
+                password: password,
+                role: role,
+                profilePic: profilePic ? URL.createObjectURL(profilePic) : ''
+            };
+            
+            // Store user data in localStorage (in a real app, use secure session management)
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            
+            // Show dashboard
+            showDashboard(newUser);
+            
+            alert('Account created successfully!');
+        }
+
+        function showDashboard(user) {
+            // Hide auth section, show dashboard
+            document.getElementById('authSection').style.display = 'none';
+            document.getElementById('dashboardSection').style.display = 'block';
+            
+            // Update user info in dashboard
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('userRole').textContent = user.role === 'admin' ? 'Administrator' : 'User';
+            document.getElementById('welcomeMessage').textContent = `Welcome back, ${user.name.split(' ')[0]}!`;
+            
+            // Set profile picture
+            const profilePicElement = document.getElementById('userProfilePic');
+            if (user.profilePic) {
+                profilePicElement.src = user.profilePic;
+            } else {
+                // Use initials as fallback
+                const initials = user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                profilePicElement.parentElement.innerHTML = initials;
+            }
+            
+            // Show/hide admin elements based on role
+            if (user.role === 'admin') {
+                document.getElementById('adminMenu').style.display = 'block';
+                document.getElementById('adminSection').style.display = 'block';
+                
+                // Update admin stats
+                document.getElementById('pendingRequests').textContent = '8';
+                document.getElementById('totalRevenue').textContent = '$5,280';
+                
+                // Populate fleet table
+                const fleetTable = document.getElementById('fleetTable');
+                fleetTable.innerHTML = '';
+                
+                sampleFleet.forEach(car => {
+                    const statusClass = car.status === 'Available' ? 'available' : 
+                                      car.status === 'Rented' ? 'rented' : 'maintenance';
+                    
+                    fleetTable.innerHTML += `
+                        <tr>
+                            <td>CR${car.id}</td>
+                            <td>${car.model}</td>
+                            <td>${car.type}</td>
+                            <td>${car.dailyRate}</td>
+                            <td><span class="status ${statusClass}">${car.status}</span></td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px;">Edit</button>
+                                <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;">Delete</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } else {
+                document.getElementById('adminMenu').style.display = 'none';
+                document.getElementById('adminSection').style.display = 'none';
+            }
+            
+            // Populate rentals table
+            const rentalsTable = document.getElementById('rentalsTable');
+            rentalsTable.innerHTML = '';
+            
+            sampleRentals.forEach(rental => {
+                const statusClass = rental.status === 'Completed' ? 'available' : 
+                                  rental.status === 'Active' ? 'rented' : 'maintenance';
+                
+                rentalsTable.innerHTML += `
+                    <tr>
+                        <td>${rental.carModel}</td>
+                        <td>${rental.rentalDate}</td>
+                        <td>${rental.returnDate}</td>
+                        <td><span class="status ${statusClass}">${rental.status}</span></td>
+                        <td>
+                            <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px;">Details</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function logout() {
+            // Clear user data
+            localStorage.removeItem('currentUser');
+            
+            // Show auth section, hide dashboard
+            document.getElementById('authSection').style.display = 'flex';
+            document.getElementById('dashboardSection').style.display = 'none';
+            
+            // Reset forms
+            document.getElementById('loginForm').reset();
+            document.getElementById('signupForm').reset();
+            document.querySelector('.profile-pic-preview').innerHTML = '<i class="fas fa-user fa-2x" style="color: #999;"></i>';
+            
+            // Show login form by default
+            showAuthForm('login');
+        }
+
+        // Check if user is already logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = localStorage.getItem('currentUser');
+            
+            if (currentUser) {
+                showDashboard(JSON.parse(currentUser));
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K&E AutoHire</title>
+    <!-- google font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Story+Script" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald" rel="stylesheet">
+    <!-- css links -->
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <!-- font icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <div class="header">
+        <header>
+            <h1><span>K&E</span> AutoHire</h1>
+            <nav>
+                <ul class="sidebar">
+                    <li onclick=hideSidebar()><img src="../assets/delete.png" alt="Close menu"></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="About us.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="cars.html">Cars</a></li>
+                    <li><a href="Term&Condition.html">Terms & Conditions</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact us.html">Contact</a></li>
+                    <li class="sign"><a href="../backend/login.php">LogIn</a></li>
+                </ul>
+                <ul>
+                    <li class="hideOnMobile"><a href="index.html">Home</a></li>
+                    <li class="hideOnMobile"><a href="About us.html">About</a></li>
+                    <li class="hideOnMobile"><a href="services.html">Services</a></li>
+                    <li class="hideOnMobile"><a href="cars.html">Cars</a></li>
+                    <li class="hideOnMobile"><a href="Term&Condition.html">Terms & Conditions</a></li>
+                    <li class="hideOnMobile"><a href="blog.html">Blog</a></li>
+                    <li class="hideOnMobile"><a href="contact us.html">Contact</a></li>
+                    <li class="hideOnMobile sign"><a href="../backend/login.php">LogIn</a></li>
+                    <li class="menu-button" onclick=showSidebar()><img src="../assets/list.png" alt="Menu"></li>
+                </ul>
+            </nav> 
+        </header>
+        <div class="main-header">
+            <h2>Fast & Easy Way To Rent A Car</h2>
+            <p>A small river named Duden flows by their place and supplies it with the necessary regelialia. <br>
+                It is a paradisematic country, in which roasted parts</p>
+        </div>
+        <div class="video">
+            <div class="watch">
+                <button id="buy">PLAY NOW</button>
+                <div class="play">
+                    <video controls src="../video/Qatar_Airways_ad.mp4"></video>
+                    <img id="close" src="../assets/Close.png" alt="Close video">
+                </div>
+            </div>
+            <p>Explore Zambia with best car for tourism</p>
+        </div>
+    </div>
+    
+    <!-- make trip now -->
+    <div class="container1">
+        <!-- Booking Form -->
+        <div class="booking-form">
+            <h1>Make your trip</h1>
+            
+            <div class="form-group">
+                <label>PICK-UP LOCATION</label>
+                <input type="text" id="pickupLocation" placeholder="city,station,etc">
+                <span class="error-message" id="pickupError"></span>
+            </div>
+
+            <div class="form-group">
+                <label>DROP-OFF LOCATION</label>
+                <input type="text" id="dropoffLocation" placeholder="City,Station,etc">
+                <span class="error-message" id="dropoffError"></span>
+            </div>
+
+            <div class="form-group">
+                <label>PICK-UP DATE</label>
+                <div class="input-wrapper">
+                    <input type="date" id="pickupDate">
+                    <span class="input-icon">📅</span>
+                </div>
+                <span class="error-message" id="pickupDateError"></span>
+            </div>
+
+            <div class="form-group">
+                <label>DROP-OFF DATE</label>
+                <div class="input-wrapper">
+                    <input type="date" id="dropoffDate">
+                    <span class="input-icon">📅</span>
+                </div>
+                <span class="error-message" id="dropoffDateError"></span>
+            </div>
+
+            <div class="form-group">
+                <label>PICK-UP TIME</label>
+                <div class="input-wrapper">
+                    <input type="time" id="pickupTime">
+                    <span class="input-icon">🕐</span>
+                </div>
+                <span class="error-message" id="pickupTimeError"></span>
+            </div>
+
+            <button class="submit-btn" onclick="handleSubmit()">RENT NOW</button>
+        </div>
+
+        <!-- Information Section -->
+        <div class="info-section">
+            <div class="info-card">
+                <h2>Better Way to Rent Your Perfect Cars</h2>
+
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <div class="step-content">
+                            <h3>Choose Your Pickup Location</h3>
+                            <p>Select from hundreds of convenient locations</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <div class="step-content">
+                            <h3>Select the Best Deal</h3>
+                            <p>Compare prices and choose what fits you best</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M18 18H5V6h13v12z"/>
+                                <path d="M2 12h20"/>
+                                <path d="M7 19v-3"/>
+                                <path d="M17 19v-3"/>
+                                <path d="M7 6V3"/>
+                                <path d="M17 6V3"/>
+                            </svg>
+                        </div>
+                        <div class="step-content">
+                            <h3>Reserve Your Rental Car</h3>
+                            <p>Book instantly and hit the road</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="cars.html" class="reserve-btn">Reserve Your Rental Car</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- what we offer -->
+    <div class="slideshow-container">
+        <p class="title">WHAT WE OFFER</p>
+        <h2>Featured Vehicles</h2>
+        <button class="nav1 prev">&#10094;</button>
+        <div class="slider" id="slider">
+            <!-- Car Cards -->
+            <div class="car-card">
+                <img src="../assets/car-8.jpg" alt="Silver McLaren">
+                <h3>RUBICON</h3>
+                <p class="brand">Cheverolet</p>
+                <p class="price">K1000.00 /day</p>
+                <div class="buttons">
+                    <a href="cars.html" class="book">Book Now</a>
+                    <a href="cars.html" class="details">Details</a>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="../assets/car-9.jpg" alt="Black Mustang">
+                <h3>Mercedes Grand Sedan</h3>
+                <p class="brand">Cheverolet</p>
+                <p class="price">K1000.00 /day</p>
+                <div class="buttons">
+                    <a href="cars.html" class="book">Book Now</a>
+                    <a href="cars.html" class="details">Details</a>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="../assets/car-10.jpg" alt="Red Mercedes Convertible">
+                <h3>Mercedes Grand Sedan</h3>
+                <p class="brand">Cheverolet</p>
+                <p class="price">K1000.00 /day</p>
+                <div class="buttons">
+                    <a href="cars.html" class="book">Book Now</a>
+                    <a href="cars.html" class="details">Details</a>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="../assets/car-11.jpg" alt="Car 4">
+                <h3>Mercedes Grand Sedan</h3>
+                <p class="brand">Cheverolet</p>
+                <p class="price">K1000.00 /day</p>
+                <div class="buttons">
+                    <a href="cars.html" class="book">Book Now</a>
+                    <a href="cars.html" class="details">Details</a>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="../assets/car-12.jpg" alt="Car 5">
+                <h3>AUDI</h3>
+                <p class="brand">Cheverolet</p>
+                <p class="price">K1000.00 /day</p>
+                <div class="buttons">
+                    <a href="cars.html" class="book">Book Now</a>
+                    <a href="cars.html" class="details">Details</a>
+                </div>
+            </div>
+        </div>
+        <button class="nav1 next">&#10095;</button>
+    </div>
+    <!-- short about us information -->
+    <div class="about">
+        <div class="aboutpic">
+            <img src="../assets/about.jpg" alt="About K&E AutoHire">
+        </div>
+        <div class="disc">
+            <p class="title">ABOUT</p>
+            <h2>Welcome to <span>K&E</span> AutoHire</h2>
+            <p id="disc">
+                Founded with a passion for exceptional service, K&E AutoHire has grown from a small 
+                local business to one of Lusaka's most trusted car rental companies. We understand 
+                that every journey is important, whether it's a business trip, family vacation, or 
+                special occasion. <br> <br>
+
+                Our commitment to quality, reliability, and customer satisfaction has made us
+                 the preferred choice for individuals and businesses across Lusaka and beyond.
+                  We take pride in maintaining a modern fleet of well-serviced vehicles and providing
+                   personalized service to each of our customers. <br> <br>
+
+                Located in the heart of Lusaka at Garden Chilulu, Off Garden Corner Filling Station,
+                 we're conveniently positioned to serve you better with easy access and flexible
+                  pickup options.
+            </p>
+            <a href="cars.html">SEARCH NOW</a>
+        </div>
+    </div>
+    
+    <!-- latest services -->
+    <div class="latest-services">
+        <p>SEVICES</p>
+        <h2>Our Latest Services</h2>
+        <div class="service">
+            <div>
+                <img src="../assets/wedding.png" alt="Wedding Ceremony">
+                <h4>Wedding Ceremony</h4>
+                <p>Make your special day unforgettable with our elegant and luxurious wedding cars. 
+                    Arrive in style and comfort, with professional chauffeurs ensuring a smooth, 
+                    glamorous experience.</p>
+            </div>
+            <div>
+                <img src="../assets/city.png" alt="City Tour">
+                <h4>City Tour</h4>
+                <p>Explore the city like never before with our guided tour packages.
+                     Whether you're a tourist or a local, enjoy scenic routes and 
+                     cultural highlights in comfort and style.</p>
+            </div>
+            <div>
+                <img src="../Icons/repair.png" alt="Car Repair Assistance">
+                <h4>Car Repair Assistance</h4>
+                <p>Stuck with a breakdown or need quick maintenance? Our mobile car
+                     repair service brings skilled technicians to your
+                     location, saving you time and hassle.</p>
+            </div>
+            <div>
+                <img src="../Icons/delivery.png" alt="Delivery">
+                <h4>Delivery</h4>
+                <p>Need a car delivered to your doorstep or a specific location?
+                     We offer prompt and secure 
+                    vehicle delivery services, tailored to your schedule.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- become a driver -->
+    <div class="banner">
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>Do You Want To Earn With Us?<br><span>So Don't Be Late.</span></h1>
+            <a href="../backend/register.php" class="cta-button">Become A Driver</a>
+        </div>
+        <div class="image-section">
+            <img src="../assets/image_6.jpg" alt="Professional Team Reviewing Document">
+        </div>
+    </div>
+    
+    <!-- testimonial block -->
+    <section class="testimonial">
+        <p class="title">TESTIMONIALS</p>
+        <h2>Our Happy Customers</h2>
+        <div class="testimonial-people">
+            <div>
+                <img src="../assets/person_1.jpg" alt="David Mwila">
+                <p class="text">"I couldn't have asked for a smoother 
+                    experience on my wedding day. 
+                    The car was spotless, the driver was punctual and courteous, and the entire booking
+                     process felt effortless. You made our special day even more memorable!"
+                </p>
+                <h3>David Mwila</h3>
+                <p class="location"></p>
+            </div>
+            <div>
+                <img src="../assets/person_2.jpg" alt="Chalwe Evans">
+                <p class="text">"When my car broke down unexpectedly, your 
+                    team stepped in like heroes. I had a replacement vehicle within the hour, and the repair service was honest, 
+                    fast, and affordable. You've earned a loyal customer!"
+                </p>
+                <h3>Chalwe Evans</h3>
+                <p class="location"></p>
+            </div>
+            <div>
+                <img src="../assets/person_3.jpg" alt="Jochua Phiri">
+                <p class="text">"As a first-time visitor, I was blown
+                     away by the city tour. The guide was knowledgeable, the car was comfortable,
+                      and I got to see parts of Lusaka I never would've found on my own. Highly 
+                      recommended!"
+                </p>
+                <h3>Jochua Phiri</h3>
+                <p class="location"></p>
+            </div>
+        </div>
+    </section>
+
+    <!------------------- code for footer ------------------------->
+    <div class="footer1">
+        <div class="footer">
+            <div class="logo">
+                <h3>K&E CarHire</h3> <br>
+                <p>Far far away, behind the word <br> mountains, far from the <br> countries Zambia and <br>Malawi, there live <br> the blind texts.</p> <br>
+                <div class="social">
+                    <a href="#" class="fa fa-facebook"></a>
+                    <a href="#" class="fa fa-twitter"></a>
+                    <a href="#" class="fa fa-instagram"></a>
+                </div>
+            </div>
+            <div class="info">
+                <h3>Informations</h3> <br>
+                <ul>
+                    <li><a href="About us.html">About</a></li> <br>
+                    <li><a href="services.html">Services</a></li> <br>
+                    <li><a href="Term&Condition.html">Term & Condition</a></li>
+                </ul>
+            </div>
+            <div class="support">
+                <h3>Customer Support</h3> <br>
+                <ul>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="payment.html">Payment</a></li>
+                    <li><a href="contact us.html">Contact</a></li>
+                    <li><a href="cars.html">Cars</a></li>
+                </ul>
+            </div>
+            <div class="Questions">
+                <h3>Have a Questions</h3> <br>
+                <ul>
+                    <li><i class="fa fa-map-marker"></i> <p>Lusaka Garden Chilulu <br> Off Garden Corner Filling Station</p></li> <br>
+                    <li><i class="fa fa-phone"></i>
+                        <p>+260772903446</p> 
+                        <p>+260977104196</p>
+                    </li> <br>
+                    <li><i class="fa fa-envelope"></i><a href="mailto:k&ecustomer@gmail.com?subject=Hello&body=I'd like to connect with you">k&ecustomer@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="copy">Copyright&copy;2025 All right reserved. <span>K&E</span> AutoHire <i class="fa fa-automobile" style="font-size:24px;color:red"></i> </p>
+    </div>
+
+    <script src="../JavaScript/script.js"></script>
+</body>
+</html>

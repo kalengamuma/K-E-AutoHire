@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Story+Script');
+@import url('https://fonts.googleapis.com/css?family=Oswald');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    }
+
+/* Header Styles */
+header {
+    background: linear-gradient(rgba(4,9,30,0.7), rgba(4,9,39,0.7)), url('../assets/contact.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+ }
+    .pricing-head{
+        position: relative;
+        margin-left: auto;
+        margin-right: auto;
+        color: white;
+        right: auto;
+        top: -400px;
+}
+    .pricing-head h2{
+        text-align: center;
+        font-size: 45px;
+        font-weight: 800;
+        padding-bottom: 20px;
+}
+    .pricing-head span{
+        color: chartreuse;
+    }
+    .pricing-head p{
+        text-align: center;
+        font-size: 25px;
+        font-weight: 500;
+    }
+
+    /* car and price */
+   .car{
+    display: flex;
+    justify-content: space-between;
+    padding-left: 3%;
+    padding-right: 3%;
+    gap: 1%;
+    padding-bottom: 30px;
+   }
+   #car img{
+    width: 300px;
+    display: block;
+    padding-bottom: 2%;
+   }
+   .vehicle{
+    padding-bottom: 30px;
+    font-size: 25px;
+    color: chartreuse;
+    font-weight: 800;
+   }
+   .rating{
+    height: 200px;
+    padding-top: 100px;
+    width: 200px;
+   }
+   
+   .fas{
+    color: gold;
+   }
+   .hour-rate, .day-rate, .month-rate{
+    padding-bottom: 30px;
+    font-size: 25px;
+    font-weight: 500;
+    width: 230px;
+    background-color: gainsboro;
+    text-align: center;
+    padding-top: 5%;
+   }
+   .hour-rate{
+    background-color: navy;
+    color: white;
+   }
+   .day-rate{
+    background-color: black;
+    color: white;
+   }
+   .month-rate{
+    background-color: skyblue;
+    color: white;
+   }
+   .carrate{
+    height: 190px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+   }
+   .carrate p{
+    padding-top: 30px;
+    padding-left: 5%;
+    color: gray;
+   }
+   .carrate span{
+    font-size: 20px;
+    font-weight: 800;
+    color: black;
+   }
+   .carrate .price{
+    color: chartreuse;
+    font-size: 15px;
+   }
+   .carrate a{
+    text-decoration: none;
+    cursor: pointer;
+    background-color: chartreuse;
+    color: white;
+    border-radius: 3px;
+    margin-left: 15%;
+    margin-top: 20px;
+    width: 130px;
+    padding-left: 3%;
+    font-weight: 700;
+   }
+   .carrate a:hover{
+    background-color: red;
+    color: white;
+   }
+   
+
+@media (max-width: 768px){
+    #rate-hour, #day-rate, #mont-rate, #rate-day{
+        display: none;
+    }
+}
+@media (max-width: 480px) {
+    #rate-hour, #day-rate, #mont-rate, #rate-day{
+        display: none;
+    }
+}

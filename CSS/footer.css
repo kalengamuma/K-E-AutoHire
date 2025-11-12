@@ -1,0 +1,186 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.footer1{
+    background-color: black;
+    color: white;
+}
+.footer{
+    background-color: black;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    align-items: center;
+    padding: 3% 3%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.footer h3{
+    font-family: 'Oswald' sans-serif;
+    color: chartreuse;
+}
+.social{
+    display: flex;
+    gap: 10%;
+    cursor: pointer;
+}
+.social .fa{
+    font-size: 36px;
+    color: white;
+}
+.social .fa:hover{
+    color: chartreuse;
+}
+.logo{
+    padding-top: 2%;
+}
+
+.Questions p,a{
+    font-size: 20px;
+    display: inline-block;
+}
+.info li{
+    list-style: none;
+}
+.info li a{
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    padding-top: 3%;
+    font-size: 20px;
+}
+.info li a:hover{
+    color: chartreuse;
+}
+.support li{
+    list-style: none;
+}
+.support li a{
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    padding-top: 3%;
+    font-size: 20px;
+}
+.support a:hover{
+    color: chartreuse;
+}
+.Questions a{
+    text-decoration: none;
+    font-size: 20px;
+    color: white;
+}
+.copy{
+    text-align: center;
+    padding-bottom: 5%;
+    font-size: 20px;
+    font-family: 'Story Script' , cursive;
+}
+.copy span{
+    color: chartreuse;
+}
+/* ------responsiveness----*/
+@media (max-width:480px) {
+    .footer{
+        display: block;
+        align-items: center;
+    }
+    .footer h3{
+    font-family: 'Oswald' sans-serif;
+    color: chartreuse;
+    font-size: 15px;
+    }
+    .info li a{
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    padding-top: 2%;
+    font-size: 13px;
+    padding-bottom: 3%;
+    }
+    .support li a{
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    padding-top: 2%;
+    font-size: 13px;
+    padding-bottom: 3%;
+ }
+ .Questions a{
+    text-decoration: none;
+    font-size: 13px;
+    color: white;
+ }
+ .Questions p{
+    font-size: 13px;
+ }
+ .copy{
+    text-align: center;
+    padding-bottom: 5%;
+    font-size: 13px;
+    font-family: 'Story Script' , cursive;
+ }
+ .social .fa{
+    font-size: 18px;
+ }
+ .Questions .fa{
+    font-size: 15px;
+ }
+ .footer{
+    margin-left: 15%;
+ }
+}
+
+@media (max-width:768px) {
+    .footer{
+        display: block;
+        align-items: center;
+    }
+    .footer h3{
+    font-family: 'Oswald' sans-serif;
+    color: chartreuse;
+    font-size: 20px;
+    }
+    .info li a{
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    padding-top: 2%;
+    font-size: 15px;
+    padding-bottom: 3%;
+    }
+    .support li a{
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    padding-top: 2%;
+    font-size: 15px;
+    padding-bottom: 3%;
+ }
+ .Questions a{
+    text-decoration: none;
+    font-size: 15px;
+    color: white;
+ }
+ .Questions p{
+    font-size: 15px;
+ }
+ .copy{
+    text-align: center;
+    padding-bottom: 5%;
+    font-size: 15px;
+    font-family: 'Story Script' , cursive;
+ }
+ .social .fa{
+    font-size: 25px;
+ }
+ .Questions .fa{
+    font-size: 20px;
+ }
+ .footer{
+    margin-left: 10%;
+ }  
+}
+

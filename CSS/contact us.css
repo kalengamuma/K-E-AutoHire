@@ -1,0 +1,150 @@
+
+
+
+
+
+.header{
+    background-image: linear-gradient(rgba(4,9,30,0.7),rgba(4,9,39,0.7)), url(../assets/contact.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 80vh;
+}
+.main-header span{
+    color: chartreuse;
+}
+.contact-container {
+    display: flex;
+    max-width: 2000px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+}
+
+form {
+    flex: 2;
+    padding-right: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 400px;
+}
+
+.form-row {
+    display: flex;
+    gap: 40px;
+}
+
+.form-row input {
+    flex: 1;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="subject"]
+textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.send-button {
+    background-color: #007bff;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    align-self: flex-start;
+    transition: background-color 0.3s;
+}
+
+.send-button:hover {
+    background-color: #0056b3;
+}
+
+.contact-info-card {
+    flex: 1;
+    background-color: #f8f9fa;
+    padding: 30px;
+    border-radius: 8px;
+    min-width: 300px;
+}
+
+.contact-info-card h2 {
+    color: #333;
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+.info-group {
+    margin-bottom: 25px;
+}
+
+.info-group h3 {
+    font-size: 16px;
+    color: #555;
+    margin: 0 0 5px 0;
+    font-weight: bold;
+}
+
+.info-group p {
+    font-size: 16px;
+    color: #666;
+    margin: 0;
+}
+.map{
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    margin: auto;
+    width: 90%;
+    margin-top: 5%;
+    margin-bottom: 5%;
+}
+.map iframe{
+    width: 80%;
+    height: 500px;
+    display: flex;
+    margin: auto;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .contact-container {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    form {
+        padding-right: 0;
+        margin-bottom: 30px;
+        min-width: auto;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
